@@ -214,8 +214,9 @@ git push origin main v0.2.0
 The first release needs no version change: once the tests on `main` are green, tag it `v0.1.0`.
 
 Every push to `main` and every pull request runs the checks and tests (`.github/workflows/ci.yml`).
-The tag starts `.github/workflows/release.yml`, which runs them again, builds the package
-and uploads it to PyPI. It stops before uploading if the tag and the version differ. PyPI never
+The tag starts `.github/workflows/release.yml`, which runs them again, builds the package,
+uploads it to PyPI and then lists it under Releases on GitHub, with the changes since the last
+version. It stops before uploading if the tag and the version differ. PyPI never
 accepts the same version twice, so a mistake needs a new version number.
 
 This needs a one-time setup, and no password or token is stored on GitHub. For the

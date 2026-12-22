@@ -1,4 +1,4 @@
-# Pushing a tag such as v0.2.0 tests, builds and uploads that version to PyPI.
+# Pushing a tag such as v0.2.0 tests and builds that version, uploads it to PyPI and lists it under Releases on GitHub.
 # One-time setup: docs/TECHNICAL.md, "Releasing a version".
 name: Release
 
@@ -43,3 +43,18 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+
+  github-release:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # Lets this job create the release.
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
