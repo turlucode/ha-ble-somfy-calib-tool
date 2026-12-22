@@ -15,8 +15,12 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [macos-latest, ubuntu-latest]
+        os: [ubuntu-latest]
         python: ["3.11", "3.15"]
+        include:
+          # One Mac only: GitHub is often short of them, and a job that finds none blocks a release.
+          - os: macos-latest
+            python: "3.15"
     env:
       UV_PYTHON: ${{ matrix.python }}
     steps:
