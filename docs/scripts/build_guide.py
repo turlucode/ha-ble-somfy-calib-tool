@@ -48,12 +48,20 @@ CONTENT = [
     ("h2", "Install"),
     (
         "p",
-        "You need a computer with Bluetooth and [uv](https://docs.astral.sh/uv/getting-started/installation/), a small tool that installs Python apps. Then open Terminal:",
+        "You need a computer with Bluetooth. The app is on [PyPI](https://pypi.org/project/somfy-calib/), so you can install it from Terminal in one of two ways.",
     ),
-    ("code", "uv tool install somfy-calib\nsomfy-calib"),
     (
         "p",
-        "To update later, run `uv tool upgrade somfy-calib`. If you already have Python 3.11 or newer, `pip install somfy-calib` works too. More options are in [docs/TECHNICAL.md](docs/TECHNICAL.md).",
+        "**With [uv](https://docs.astral.sh/uv/getting-started/installation/)** (recommended; it also gets Python for you if needed):",
+    ),
+    ("code", "uv tool install somfy-calib"),
+    ("p", "**With pip**, if you already have Python 3.11 or newer:"),
+    ("code", "pip install somfy-calib"),
+    ("p", "Then start the app:"),
+    ("code", "somfy-calib"),
+    (
+        "p",
+        "To update later, run `uv tool upgrade somfy-calib` or `pip install --upgrade somfy-calib`. If pip says *externally managed environment*, use uv instead. More options are in [docs/TECHNICAL.md](docs/TECHNICAL.md).",
     ),
     ("h2", "Tested with"),
     (

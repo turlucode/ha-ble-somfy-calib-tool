@@ -12,14 +12,27 @@ A new motor looks healthy but **ignores every Zigbee move command until its two 
 
 ## Install
 
-You need a computer with Bluetooth and [uv](https://docs.astral.sh/uv/getting-started/installation/), a small tool that installs Python apps. Then open Terminal:
+You need a computer with Bluetooth. The app is on [PyPI](https://pypi.org/project/somfy-calib/), so you can install it from Terminal in one of two ways.
+
+**With [uv](https://docs.astral.sh/uv/getting-started/installation/)** (recommended; it also gets Python for you if needed):
 
 ```bash
 uv tool install somfy-calib
+```
+
+**With pip**, if you already have Python 3.11 or newer:
+
+```bash
+pip install somfy-calib
+```
+
+Then start the app:
+
+```bash
 somfy-calib
 ```
 
-To update later, run `uv tool upgrade somfy-calib`. If you already have Python 3.11 or newer, `pip install somfy-calib` works too. More options are in [docs/TECHNICAL.md](docs/TECHNICAL.md).
+To update later, run `uv tool upgrade somfy-calib` or `pip install --upgrade somfy-calib`. If pip says *externally managed environment*, use uv instead. More options are in [docs/TECHNICAL.md](docs/TECHNICAL.md).
 
 ## Tested with
 

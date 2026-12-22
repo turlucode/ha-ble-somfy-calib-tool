@@ -11,9 +11,16 @@ You need a computer with Bluetooth and Python 3.11 or newer. Tested on macOS. It
 Linux, but nobody has tried it there with a real motor yet.
 
 ```bash
-uv tool install somfy-calib     # or: pip install somfy-calib
-somfy-calib
+pip install somfy-calib
 ```
+
+Or with [uv](https://docs.astral.sh/uv/), which keeps the app separate from your other Python packages:
+
+```bash
+uv tool install somfy-calib
+```
+
+Then start it with `somfy-calib`.
 
 ## Use
 
