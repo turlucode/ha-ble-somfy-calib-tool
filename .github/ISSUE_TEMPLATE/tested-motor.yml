@@ -1,0 +1,48 @@
+name: Report a tested motor
+description: Tell us which motor and computer you tried, whether it worked or not.
+title: "Tested: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Reports of things that did **not** work are just as useful.
+
+        **This page is public.** Do not post your PIN, the install code, the EUI48 or EUI64, or a photo of the label. Someone nearby could use them to control your blind.
+  - type: input
+    id: motor
+    attributes:
+      label: Motor model
+      description: As printed on the label, without the codes.
+      placeholder: Sonesse2 28 Zigbee Li-ion
+    validations:
+      required: true
+  - type: input
+    id: computer
+    attributes:
+      label: Computer and system
+      placeholder: MacBook Air, macOS 27 / ThinkPad, Ubuntu 26.04
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Shown in the window title.
+    validations:
+      required: true
+  - type: checkboxes
+    id: worked
+    attributes:
+      label: What worked?
+      description: Tick only what you saw happen yourself.
+      options:
+        - label: The scan found the motor
+        - label: Identify made the blind jog after sending the PIN
+        - label: Saved the top and bottom limits
+        - label: Open and Close
+        - label: The blind moves from Home Assistant
+  - type: textarea
+    id: notes
+    attributes:
+      label: What did not work, or was different?
+      description: The app hides the PIN in its activity log, but the log still contains the motor's identifiers. Remove those before pasting.

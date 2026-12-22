@@ -1,0 +1,2 @@
+# Without this the source package has the tests but not the helpers they need.
+recursive-include tests *.py

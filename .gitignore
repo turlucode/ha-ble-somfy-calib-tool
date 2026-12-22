@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+.DS_Store
+._*
+BLINDS.md
+# Local copy of the ESP32 reference; it has its own repository.
+somfy-sonesse2-ble-calib-tool-esp/
+# Build step for guide.pdf.
+docs/scripts/guide.html
+# One long picture of the guide, 1.4 MB; nothing links to it.
+docs/guide.png

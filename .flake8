@@ -1,0 +1,18 @@
+; flake8 has no pyproject.toml support; this file exists solely to keep its
+; configuration in agreement with black/isort/mypy in pyproject.toml.
+[flake8]
+max-line-length = 120
+extend-ignore = E203, W503
+exclude =
+    .git,
+    __pycache__,
+    build,
+    .venv,
+    dist,
+    .eggs,
+    *.egg-info,
+    somfy-sonesse2-ble-calib-tool-esp
+max-complexity = 15
+per-file-ignores =
+    # SVG and HTML templates; wrapping them would change the generated files.
+    docs/scripts/*.py: E501
